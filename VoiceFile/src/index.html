@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>VOICE FILE · 사건 선택</title><meta name="theme-color" content="#0c0f12"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="main.css"></head>
+<body class="home">
+<header><div class="bar wrap">
+ <div class="brand"><img src="mark.svg" alt="">VOICE<span>FILE</span></div>
+ <button id="toList">사건 목록</button><div class="spacer"></div>
+ <div id="detective"><i data-ico="badge"></i>윤슬아 형사</div>
+ <button class="ghost" id="compare" aria-label="목소리 듣기" title="인물별 목소리 듣기"><i data-ico="speaker"></i>목소리 듣기</button>
+ <button class="ghost" id="ai">GPU 정보</button><div class="clock"><i data-ico="clock"></i><time id="elapsed">00:00:00</time></div>
+ <div class="divider"></div>
+ <button id="sound" class="icon" title="음성 출력 끄기" aria-label="음성 출력 끄기"></button>
+ <button id="help" class="icon" title="사용 방법" aria-label="사용 방법"><i data-ico="help"></i></button>
+</div></header>
+<main id="shelf">
+ <h1>사건을 선택하세요</h1>
+ <p class="lead">용의자에게 직접 질문하고, 진술과 기록을 대조해 사건의 진실을 밝혀 보세요.</p>
+ <div id="cases"></div>
+ <p id="privacy"><i data-ico="mic"></i>이 PC의 GPU로 음성을 처리해요. 질문할 때마다 마이크를 한 번 눌러 주세요.</p>
+</main>
+<main class="wrap" id="room" hidden>
+ <div class="headline">
+  <div class="casetitle"><span class="case">CASE 01</span><h1>사건 선택</h1><button id="brief"><i data-ico="file"></i>사건 개요</button></div>
+  <div class="actions"><button id="notes" class="outline"><i data-ico="book"></i>수사 노트<b id="unread" hidden></b></button><button id="finish" class="hot"><i data-ico="target"></i><span>최종 추리</span></button></div>
+ </div>
+ <div class="layout">
+  <section class="mainroom">
+   <div class="camera">
+    <img id="scene"  alt="조은진 심문실">
+    <div class="shade"></div>
+    <div class="camtop"><span class="rec"><b></b>REC</span><span class="mono" id="cam">CAM 01</span><div class="spacer"></div><div id="tension"></div></div>
+    <div id="notice" role="status" hidden></div>
+    <div class="speech">
+     <div class="speaker"><span id="speaker">조은진</span><div id="waves"></div><button id="repeat" title="답변 다시 듣기" aria-label="답변 다시 듣기"><i data-ico="speaker"></i></button></div>
+     <div id="quote" aria-live="polite">심문 기록을 불러오는 중…</div>
+    </div>
+   </div>
+   <div class="controls">
+    <div id="hintbar" hidden></div><div class="quick"><span><i data-ico="idea"></i>추천 질문</span><div id="suggest"></div><button id="guide">힌트</button></div>
+    <form id="ask">
+      <div class="input"><input id="question" aria-label="심문 질문" maxlength="240" autocomplete="off" placeholder="질문을 입력하거나 마이크로 말하세요"><button class="send" aria-label="질문 전송" title="질문 전송"><i data-ico="send"></i></button></div>
+      <button class="hot" type="button" id="mic" aria-pressed="false"><i data-ico="mic"></i>음성 질문</button>
+    </form><div id="stage" role="status"></div>
+   </div>
+  </section>
+  <aside>
+   <section class="block people"><h2><i data-ico="users"></i>용의자<span class="spacer"></span><span class="count">3명</span></h2><div id="suspects"></div></section>
+   <section class="block files"><h2><i data-ico="folder"></i>증거함<span class="spacer"></span><span class="count" id="collected"></span></h2><div id="evidence"></div></section>
+  </aside>
+ </div>
+</main>
+<dialog id="dialog"><div id="dialogTop"><h2 id="dialogTitle"></h2><button class="icon" aria-label="닫기" id="close"><i data-ico="close"></i></button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js" defer></script></body></html>
