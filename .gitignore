@@ -1,0 +1,20 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Model weights, runtime reports and local configuration
+/VoiceFile/models/
+/VoiceFile/GPU-check.json
+*.safetensors
+*.part
+.env
+.env.*
+*.log
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
